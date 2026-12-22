@@ -1,6 +1,6 @@
 ﻿import string
 import random
-from flask import Flask, request, redirect, render_template_string, abort
+from flask import Flask, request, redirect, render_template_string, abort, jsonify
 
 app = Flask(__name__)
 URL_MAP = {}
@@ -61,6 +61,13 @@ def direct_redirect(code):
     if target:
         return redirect(target)
     abort(404)
+
+@app.route("/health", methods=["GET"])
+def health_check():
+    return jsonify({
+        "status": "healthy",
+        "service": "LinkPulse URL Shortener"
+    }), 200
 
 if __name__ == "__main__":
     app.run(port=5001, debug=True)
