@@ -6,7 +6,7 @@ from barcode.writer import ImageWriter
 import qrcode
 
 app = Flask(__name__)
-MAX_ITEMS = 100
+MAX_ITEMS = 50
 
 TEMPLATE = """
 <!DOCTYPE html>
